@@ -27,3 +27,7 @@ Run the Rust tests with `cargo test --locked`.
 Inputs are explicit dependency graphs. Atto package extraction, unused dependency detection and effect propagation are future work.
 
 This project covers the scope proposed under `atto-dependency.rs`.
+
+## Input limits
+
+Standard input is limited to 1 MiB.
