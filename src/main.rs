@@ -1,7 +1,7 @@
+mod input;
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
-    env,
-    io::{self, Read},
+    io,
     process::ExitCode,
 };
 
@@ -89,11 +89,11 @@ fn plan<'a>(
 }
 
 fn run() -> Result<bool, String> {
-    let args: Vec<_> = env::args().skip(1).collect();
-    let mut input = String::new();
-    io::stdin()
-        .read_to_string(&mut input)
-        .map_err(|e| e.to_string())?;
+    let args = std::env::args_os()
+        .skip(1)
+        .map(|arg| arg.into_string().map_err(|_| "arguments must be UTF-8"))
+        .collect::<Result<Vec<_>, _>>()?;
+    let input = input::text(io::stdin().lock(), 1024 * 1024).map_err(|e| e.to_string())?;
     let graph = parse(&input)?;
     let [mode, root, extra @ ..] = args.as_slice() else {
         return Err("usage: atto-dependency-analyzer plan ROOT | why ROOT TARGET".into());
